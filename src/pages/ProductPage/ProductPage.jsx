@@ -4,8 +4,8 @@ import { useDispatch, useSelector } from 'react-redux';
 import { motion } from 'framer-motion';
 import { FaStar, FaHeart, FaShoppingCart, FaArrowLeft } from 'react-icons/fa';
 import { addToRecentlyViewed } from '../../store/slices/productsSlice';
-import { addToCart } from '../../store/slices/cartSlice';
-import { toggleFavorite } from '../../store/slices/favoritesSlice';
+import { addToCartUniversal } from '../../store/slices/cartSlice';
+import { toggleFavoriteUniversal } from '../../store/slices/favoritesSlice';
 import Gallery from './components/Gallery';
 import Tabs from './components/Tabs';
 import RelatedProducts from './components/RelatedProducts';
@@ -90,18 +90,11 @@ const ProductPage = () => {
   }
 
   const handleAddToCart = () => {
-    const cartData = {
-      product: product,
-      quantity: quantity
-    };
-    dispatch(addToCart(cartData));
+    dispatch(addToCartUniversal(product, quantity));
   };
 
   const handleToggleFavorite = () => {
-    const favoriteData = {
-      product: product
-    };
-    dispatch(toggleFavorite(favoriteData));
+    dispatch(toggleFavoriteUniversal(product));
   };
 
   // получаем изображения

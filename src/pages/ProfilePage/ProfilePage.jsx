@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { FaUser, FaShoppingBag, FaMapMarkerAlt, FaBell, FaLock } from 'react-icons/fa';
-import { updateUser, logout } from '../../store/slices/authSlice';
+import { updateUserProfile, logout } from '../../store/slices/authSlice';
 import { useNavigate } from 'react-router-dom';
 import { Container, Sidebar, Content, Tab, Section } from './ProfilePage.styles';
 
@@ -23,7 +23,7 @@ const ProfilePage = () => {
   ];
 
   const handleSave = () => {
-    dispatch(updateUser(formData));
+    dispatch(updateUserProfile(formData));
     alert('Данные сохранены');
   };
 

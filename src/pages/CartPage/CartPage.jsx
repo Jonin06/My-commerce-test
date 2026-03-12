@@ -3,7 +3,7 @@ import { useSelector, useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaTrash, FaShoppingCart } from 'react-icons/fa';
-import { removeFromCart, updateCartQuantity, applyPromoCode } from '../../store/slices/cartSlice';
+import { removeFromCartUniversal, updateCartQuantityUniversal, applyPromoCode } from '../../store/slices/cartSlice';
 import { Container, Content, CartItems, CartItem, Summary, PromoCode, EmptyCart } from './CartPage.styles';
 
 const CartPage = () => {
@@ -123,7 +123,7 @@ const CartPage = () => {
                       <motion.button 
                         onClick={() => {
                           const newQty = Math.max(1, item.quantity - 1);
-                          dispatch(updateCartQuantity({ cartItemId: item.id, quantity: newQty }));
+                          dispatch(updateCartQuantityUniversal(item.id, item.product?.id || item.product?._id, newQty));
                         }}
                         whileHover={{ scale: 1.1 }}
                         whileTap={{ scale: 0.9 }}
@@ -141,7 +141,7 @@ const CartPage = () => {
                       <motion.button 
                         onClick={() => {
                           const newQty = item.quantity + 1;
-                          dispatch(updateCartQuantity({ cartItemId: item.id, quantity: newQty }));
+                          dispatch(updateCartQuantityUniversal(item.id, item.product?.id || item.product?._id, newQty));
                         }}
                         whileHover={{ scale: 1.1 }}
                         whileTap={{ scale: 0.9 }}
@@ -159,7 +159,7 @@ const CartPage = () => {
                     </motion.div>
                     <motion.button 
                       className="remove" 
-                      onClick={() => dispatch(removeFromCart(item.id))}
+                      onClick={() => dispatch(removeFromCartUniversal(item.id, item.product?.id || item.product?._id))}
                       whileHover={{ scale: 1.2, rotate: 10 }}
                       whileTap={{ scale: 0.9 }}
                     >
@@ -173,7 +173,7 @@ const CartPage = () => {
                     <motion.button 
                       onClick={() => {
                         const newQty = Math.max(1, item.quantity - 1);
-                        dispatch(updateCartQuantity({ cartItemId: item.id, quantity: newQty }));
+                        dispatch(updateCartQuantityUniversal(item.id, item.product?.id || item.product?._id, newQty));
                       }}
                       whileHover={{ scale: 1.1 }}
                       whileTap={{ scale: 0.9 }}
@@ -191,7 +191,7 @@ const CartPage = () => {
                     <motion.button 
                       onClick={() => {
                         const newQty = item.quantity + 1;
-                        dispatch(updateCartQuantity({ cartItemId: item.id, quantity: newQty }));
+                        dispatch(updateCartQuantityUniversal(item.id, item.product?.id || item.product?._id, newQty));
                       }}
                       whileHover={{ scale: 1.1 }}
                       whileTap={{ scale: 0.9 }}
@@ -209,7 +209,7 @@ const CartPage = () => {
                   </motion.div>
                   <motion.button 
                     className="remove" 
-                    onClick={() => dispatch(removeFromCart(item.id))}
+                    onClick={() => dispatch(removeFromCartUniversal(item.id, item.product?.id || item.product?._id))}
                     whileHover={{ scale: 1.2, rotate: 10 }}
                     whileTap={{ scale: 0.9 }}
                   >

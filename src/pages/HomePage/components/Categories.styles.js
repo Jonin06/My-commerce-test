@@ -2,87 +2,81 @@ import styled from 'styled-components';
 
 export const CategoriesGrid = styled.div`
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 250px));
+  grid-template-columns: 1fr 1fr;
   gap: 16px;
-
-  @media (max-width: 768px) {
-    grid-template-columns: repeat(2, 1fr);
-  }
+  margin-bottom: 20px;
 `;
 
 export const CategoryCard = styled.div`
+  background: ${props => props.$bgColor || '#f8f9ff'};
+  border-radius: 20px;
+  padding: 24px 20px;
+  text-align: center;
   cursor: pointer;
   transition: all 0.3s ease;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(0, 0, 0, 0.02);
+  
   &:hover {
     transform: translateY(-4px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
   }
-
+  
   &:active {
     transform: translateY(-2px);
   }
 
   .image {
-    width: 100%;
-    height: 180px;
-    border: 2px solid #e5e5e5;
-    border-radius: 12px;
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 16px;
+    border-radius: 16px;
     overflow: hidden;
-    transition: all 0.3s ease;
-    
-    @media (max-width: 768px) {
-      height: 120px;
-    }
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.6);
     
     img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 70%;
-      transition: transform 0.3s ease;
-    }
-  }
-
-  &:hover .image {
-    border-color: #00A046;
-    box-shadow: 0 4px 12px rgba(0, 160, 70, 0.2);
-    
-    img {
-      transform: scale(1.05);
     }
   }
 
   span {
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 600;
-    color: #2c2d2e;
-    transition: color 0.3s ease;
+    color: #1a1a1a;
+    display: block;
+    margin-bottom: 4px;
   }
 
-  &:hover span {
-    color: #00A046;
+  .count {
+    font-size: 12px;
+    color: #8e8e93;
+    font-weight: 400;
   }
 `;
 
 export const ShowMoreButton = styled.button`
-  display: block;
-  margin: 30px auto 0;
-  padding: 12px 32px;
-  background: white;
-  border: 1px solid #e5e5e5;
-  border-radius: 8px;
-  color: #00A046;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
+  width: 100%;
+  background: #f8f9fa;
+  color: #1a1a1a;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  padding: 16px;
+  border-radius: 16px;
+  font-size: 14px;
+  font-weight: 500;
   transition: all 0.3s ease;
-
+  
   &:hover {
-    background: #e8f5ee;
-    border-color: #00A046;
+    background: #e9ecef;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  }
+  
+  &:active {
+    transform: translateY(0);
   }
 `;

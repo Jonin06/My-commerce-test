@@ -1,15 +1,27 @@
 import styled from 'styled-components';
 
 export const Container = styled.div`
-  max-width: 600px;
+  max-width: 700px;
   margin: 0 auto;
-  padding: 20px;
+  padding: 40px;
 
   h1 {
-    font-size: 28px;
-    font-weight: 700;
-    margin-bottom: 30px;
-    color: #2c2d2e;
+    font-size: 32px;
+    font-weight: 300;
+    margin-bottom: 50px;
+    color: #2c2c2c;
+    text-align: center;
+    letter-spacing: -0.5px;
+    text-transform: uppercase;
+  }
+  
+  @media (max-width: 768px) {
+    padding: 20px;
+    
+    h1 {
+      font-size: 28px;
+      margin-bottom: 40px;
+    }
   }
 `;
 
@@ -18,23 +30,26 @@ export const BackButton = styled.button`
   align-items: center;
   gap: 8px;
   background: transparent;
-  color: #00A046;
-  font-size: 16px;
-  font-weight: 600;
-  margin-bottom: 20px;
-  padding: 8px 0;
+  color: #666;
+  font-size: 14px;
+  font-weight: 400;
+  margin-bottom: 30px;
+  padding: 12px 0;
   transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border: none;
+  cursor: pointer;
 
   &:hover {
-    color: #008a3a;
-    transform: translateX(-4px);
+    color: #2c2c2c;
   }
 `;
 
 export const Form = styled.form`
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 30px;
 `;
 
 export const ImageUpload = styled.div`
@@ -42,16 +57,16 @@ export const ImageUpload = styled.div`
     display: block;
     width: 100%;
     height: 300px;
-    border-radius: 12px;
+    border-radius: 0;
     overflow: hidden;
     cursor: pointer;
-    background: #f4f5f6;
-    border: 2px dashed #e5e5e5;
+    background: #fafafa;
+    border: 1px solid rgba(44, 44, 44, 0.1);
     transition: all 0.3s ease;
 
     &:hover {
-      border-color: #00A046;
-      background: #e8f5ee;
+      border-color: rgba(44, 44, 44, 0.2);
+      background: #f5f5f5;
     }
 
     img {
@@ -67,16 +82,18 @@ export const ImageUpload = styled.div`
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 12px;
-      color: #9ca3af;
+      gap: 16px;
+      color: #999;
 
       svg {
-        font-size: 48px;
+        font-size: 40px;
       }
 
       span {
-        font-size: 16px;
-        font-weight: 600;
+        font-size: 14px;
+        font-weight: 400;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
       }
     }
   }
@@ -84,87 +101,127 @@ export const ImageUpload = styled.div`
 
 export const Input = styled.input`
   width: 100%;
-  padding: 14px 16px;
-  border: 1px solid #e5e5e5;
-  border-radius: 8px;
+  padding: 16px 0;
+  border: none;
+  border-bottom: 1px solid rgba(44, 44, 44, 0.2);
+  border-radius: 0;
   font-size: 16px;
-  color: #2c2d2e;
-  background: white;
-  transition: all 0.3s ease;
+  color: #2c2c2c;
+  background: transparent;
+  transition: border-color 0.3s ease;
+  font-weight: 400;
 
   &:focus {
-    border-color: #00A046;
-    box-shadow: 0 0 0 3px rgba(0, 160, 70, 0.1);
+    outline: none;
+    border-bottom-color: #2c2c2c;
   }
 
   &::placeholder {
-    color: #9ca3af;
+    color: #999;
+    font-weight: 400;
   }
 `;
 
 export const TextArea = styled.textarea`
   width: 100%;
-  padding: 14px 16px;
-  border: 1px solid #e5e5e5;
-  border-radius: 8px;
+  padding: 16px 0;
+  border: none;
+  border-bottom: 1px solid rgba(44, 44, 44, 0.2);
+  border-radius: 0;
   font-size: 16px;
-  color: #2c2d2e;
-  background: white;
+  color: #2c2c2c;
+  background: transparent;
   font-family: inherit;
   resize: vertical;
-  transition: all 0.3s ease;
+  transition: border-color 0.3s ease;
+  font-weight: 400;
+  min-height: 100px;
 
   &:focus {
-    border-color: #00A046;
-    box-shadow: 0 0 0 3px rgba(0, 160, 70, 0.1);
+    outline: none;
+    border-bottom-color: #2c2c2c;
   }
 
   &::placeholder {
-    color: #9ca3af;
+    color: #999;
+    font-weight: 400;
   }
 `;
 
 export const Select = styled.select`
   width: 100%;
-  padding: 14px 16px;
-  border: 1px solid #e5e5e5;
-  border-radius: 8px;
+  padding: 16px 0;
+  border: none;
+  border-bottom: 1px solid rgba(44, 44, 44, 0.2);
+  border-radius: 0;
   font-size: 16px;
-  color: #2c2d2e;
-  background: white;
+  color: #2c2c2c;
+  background: transparent;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: border-color 0.3s ease;
+  font-weight: 400;
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6,9 12,15 18,9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 0 center;
+  background-size: 20px;
+  padding-right: 30px;
 
   option {
     background: white;
-    color: #2c2d2e;
+    color: #2c2c2c;
+    padding: 10px;
   }
 
   &:focus {
-    border-color: #00A046;
-    box-shadow: 0 0 0 3px rgba(0, 160, 70, 0.1);
+    outline: none;
+    border-bottom-color: #2c2c2c;
   }
 `;
 
 export const Button = styled.button`
   width: 100%;
-  padding: 16px;
-  background: #00A046;
+  padding: 18px;
+  background: #2c2c2c;
   color: white;
-  border-radius: 8px;
-  font-size: 17px;
-  font-weight: 700;
-  box-shadow: 0 4px 12px rgba(0, 160, 70, 0.3);
+  border: none;
+  border-radius: 0;
+  font-size: 12px;
+  font-weight: 500;
   transition: all 0.3s ease;
-  margin-top: 10px;
+  margin-top: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  position: relative;
+  overflow: hidden;
 
-  &:hover {
-    transform: translateY(-2px);
-    background: #008a3a;
-    box-shadow: 0 6px 16px rgba(0, 160, 70, 0.4);
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: #1a1a1a;
+    transition: left 0.3s ease;
+    z-index: -1;
   }
 
-  &:active {
+  &:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 20px rgba(44, 44, 44, 0.2);
+    
+    &::before {
+      left: 0;
+    }
+  }
+
+  &:active:not(:disabled) {
     transform: translateY(0);
+  }
+
+  &:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
   }
 `;

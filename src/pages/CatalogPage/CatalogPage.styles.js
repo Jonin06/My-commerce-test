@@ -1,18 +1,18 @@
 import styled from 'styled-components';
 
 export const Container = styled.div`
-  max-width: 1400px;
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 20px;
+  padding: 40px;
 
   @media (max-width: 768px) {
-    padding: 10px;
+    padding: 20px;
   }
 `;
 
 export const Content = styled.div`
   display: flex;
-  gap: 30px;
+  gap: 60px;
 `;
 
 export const Sidebar = styled.aside`
@@ -30,72 +30,87 @@ export const MainContent = styled.main`
 
 export const Toolbar = styled.div`
   background: white;
-  border: 1px solid #e5e5e5;
-  padding: 20px;
-  border-radius: 12px;
-  margin-bottom: 20px;
+  border: 1px solid rgba(44, 44, 44, 0.08);
+  padding: 30px;
+  border-radius: 0;
+  margin-bottom: 40px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 15px;
+  gap: 20px;
 
   @media (max-width: 768px) {
-    padding: 15px;
+    padding: 20px;
     flex-direction: column;
     align-items: stretch;
 
     > div:first-child {
       font-size: 14px;
       text-align: center;
+      color: #666;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
     }
 
     > div:last-child {
       flex-direction: column;
-      gap: 10px;
+      gap: 15px;
     }
   }
 `;
 
 export const ViewToggle = styled.div`
   display: flex;
-  gap: 5px;
+  gap: 0;
 
   @media (max-width: 768px) {
     display: none;
   }
 
   button {
-    padding: 10px 15px;
-    background: white;
-    border: 1px solid #e5e5e5;
-    border-radius: 8px;
-    font-size: 18px;
-    color: #9ca3af;
-    transition: all 0.3s;
+    padding: 12px 16px;
+    background: transparent;
+    border: 1px solid rgba(44, 44, 44, 0.2);
+    border-radius: 0;
+    font-size: 16px;
+    color: #666;
+    transition: all 0.3s ease;
+    border-right: none;
+
+    &:last-child {
+      border-right: 1px solid rgba(44, 44, 44, 0.2);
+    }
 
     &.active {
-      background: #00A046;
-      border-color: #00A046;
+      background: #2c2c2c;
+      border-color: #2c2c2c;
       color: white;
     }
 
-    &:hover {
-      background: #e8f5ee;
-      border-color: #00A046;
-      color: #00A046;
+    &:hover:not(.active) {
+      background: rgba(44, 44, 44, 0.05);
+      color: #2c2c2c;
     }
   }
 `;
 
 export const SortSelect = styled.select`
-  padding: 10px 15px;
-  border: 1px solid #e5e5e5;
-  background: white;
-  border-radius: 8px;
+  padding: 12px 0;
+  border: none;
+  border-bottom: 1px solid rgba(44, 44, 44, 0.2);
+  background: transparent;
+  border-radius: 0;
   font-size: 14px;
   cursor: pointer;
-  color: #2c2d2e;
+  color: #2c2c2c;
+  font-weight: 400;
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6,9 12,15 18,9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 0 center;
+  background-size: 16px;
+  padding-right: 25px;
 
   @media (max-width: 768px) {
     width: 100%;
@@ -104,12 +119,13 @@ export const SortSelect = styled.select`
 
   option {
     background: white;
-    color: #2c2d2e;
+    color: #2c2c2c;
+    padding: 10px;
   }
 
   &:focus {
-    border-color: #00A046;
-    box-shadow: 0 0 0 3px rgba(0, 160, 70, 0.1);
+    outline: none;
+    border-bottom-color: #2c2c2c;
   }
 `;
 

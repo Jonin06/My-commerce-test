@@ -3,8 +3,8 @@ import { useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { motion } from 'framer-motion';
 import { FaHeart, FaStar, FaShoppingCart } from 'react-icons/fa';
-import { addToCart } from '../../store/slices/cartSlice';
-import { toggleFavorite } from '../../store/slices/favoritesSlice';
+import { addToCartUniversal } from '../../store/slices/cartSlice';
+import { toggleFavoriteUniversal } from '../../store/slices/favoritesSlice';
 import { Card, ImageWrapper, Badge, FavoriteIcon, Info, Rating, Price } from './ProductCard.styles';
 
 const ProductCard = ({ product }) => {
@@ -29,19 +29,12 @@ const ProductCard = ({ product }) => {
 
   const handleAddToCart = (e) => {
     e.stopPropagation();
-    const cartPayload = {
-      product: product,
-      quantity: 1
-    };
-    dispatch(addToCart(cartPayload));
+    dispatch(addToCartUniversal(product, 1));
   };
 
   const handleToggleFavorite = (e) => {
     e.stopPropagation();
-    const favoritePayload = {
-      product: product
-    };
-    dispatch(toggleFavorite(favoritePayload));
+    dispatch(toggleFavoriteUniversal(product));
   };
 
   return (

@@ -1,0 +1,66 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "name": "Demo User",
+      "email": "demo@example.com",
+      "phone": "+7 999 123 45 67",
+      "password": "$2a$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi",
+      "createdAt": "2024-01-01T00:00:00.000Z"
+    }
+  ],
+  "products": [
+    {
+      "id": "1",
+      "_id": "1",
+      "name": "iPhone 15 Pro",
+      "description": "Новейший смартфон Apple с титановым корпусом",
+      "price": 129990,
+      "oldPrice": 139990,
+      "discount": 7,
+      "rating": 4.9,
+      "reviews": 234,
+      "image": "https://via.placeholder.com/400x400?text=iPhone+15+Pro",
+      "category": "Смартфоны",
+      "badge": "Новинка",
+      "inStock": true,
+      "sellerId": "1",
+      "createdAt": "2024-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "2",
+      "_id": "2",
+      "name": "MacBook Air M3",
+      "description": "Ультратонкий ноутбук с процессором M3",
+      "price": 149990,
+      "rating": 4.8,
+      "reviews": 156,
+      "image": "https://via.placeholder.com/400x400?text=MacBook+Air+M3",
+      "category": "Ноутбуки",
+      "badge": "Хит продаж",
+      "inStock": true,
+      "sellerId": "1",
+      "createdAt": "2024-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "3",
+      "_id": "3",
+      "name": "AirPods Pro 2",
+      "description": "Беспроводные наушники с активным шумоподавлением",
+      "price": 24990,
+      "oldPrice": 29990,
+      "discount": 17,
+      "rating": 4.7,
+      "reviews": 89,
+      "image": "https://via.placeholder.com/400x400?text=AirPods+Pro+2",
+      "category": "Наушники",
+      "badge": "Скидка",
+      "inStock": true,
+      "sellerId": "1",
+      "createdAt": "2024-01-01T00:00:00.000Z"
+    }
+  ],
+  "carts": [],
+  "favorites": [],
+  "notifications": []
+}

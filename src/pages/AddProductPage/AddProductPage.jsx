@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaCamera, FaArrowLeft, FaCheck } from 'react-icons/fa';
-import { addProduct } from '../../store/slices/productsSlice';
+import { addProductAsync } from '../../store/slices/productsSlice';
 import { Container, Form, ImageUpload, Input, TextArea, Select, Button, BackButton } from './AddProductPage.styles';
 import { categories } from '../../utils/mockData';
 
@@ -140,7 +140,7 @@ const AddProductPage = () => {
       discount: discountPercent,
     };
 
-    dispatch(addProduct(newProduct));
+    dispatch(addProductAsync(newProduct));
     
     // задержка для эффекта
     setTimeout(function() {

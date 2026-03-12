@@ -1,95 +1,111 @@
 import styled from 'styled-components';
 
 export const Container = styled.div`
-  max-width: 1400px;
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 20px;
+  padding: 40px;
   display: grid;
   grid-template-columns: 280px 1fr;
-  gap: 30px;
+  gap: 60px;
 
   @media (max-width: 992px) {
     grid-template-columns: 1fr;
+    gap: 40px;
+    padding: 20px;
   }
 `;
 
 export const Sidebar = styled.aside`
   background: white;
-  border: 1px solid #e5e5e5;
-  border-radius: 12px;
-  padding: 20px;
+  border: 1px solid rgba(44, 44, 44, 0.08);
+  border-radius: 0;
+  padding: 0;
   height: fit-content;
 `;
 
 export const Tab = styled.div`
   display: flex;
   align-items: center;
-  gap: 15px;
-  padding: 15px;
-  border-radius: 8px;
+  gap: 16px;
+  padding: 20px 24px;
   cursor: pointer;
-  font-weight: 600;
-  margin-bottom: 10px;
-  transition: all 0.3s;
-  background: ${props => props.$active ? '#e8f5ee' : 'transparent'};
-  color: ${props => props.$active ? '#00A046' : '#2c2d2e'};
+  font-weight: 400;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  background: ${props => props.$active ? 'rgba(44, 44, 44, 0.05)' : 'transparent'};
+  color: ${props => props.$active ? '#2c2c2c' : '#666'};
+  border-bottom: 1px solid rgba(44, 44, 44, 0.05);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 
   &:hover {
-    background: ${props => props.$active ? '#e8f5ee' : '#f4f5f6'};
-    color: ${props => props.$active ? '#00A046' : '#2c2d2e'};
+    background: rgba(44, 44, 44, 0.03);
+    color: #2c2c2c;
   }
 
   svg {
-    font-size: 18px;
+    font-size: 16px;
   }
 `;
 
 export const Content = styled.main`
   background: white;
-  border: 1px solid #e5e5e5;
-  border-radius: 12px;
-  padding: 40px;
+  border: 1px solid rgba(44, 44, 44, 0.08);
+  border-radius: 0;
+  padding: 60px;
+  
+  @media (max-width: 768px) {
+    padding: 40px 30px;
+  }
 `;
 
 export const Section = styled.div`
   h2 {
-    font-size: 28px;
-    margin-bottom: 30px;
-    color: #2c2d2e;
+    font-size: 32px;
+    font-weight: 300;
+    margin-bottom: 40px;
+    color: #2c2c2c;
+    letter-spacing: -0.5px;
+    text-transform: uppercase;
   }
 
   .avatar-section {
     display: flex;
     align-items: center;
-    gap: 20px;
-    margin-bottom: 40px;
+    gap: 30px;
+    margin-bottom: 50px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid rgba(44, 44, 44, 0.1);
 
     .avatar {
-      width: 100px;
-      height: 100px;
+      width: 120px;
+      height: 120px;
       border-radius: 50%;
-      background: #f4f5f6;
-      border: 2px solid #e5e5e5;
+      background: #fafafa;
+      border: 1px solid rgba(44, 44, 44, 0.1);
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #00A046;
+      color: #666;
       font-size: 40px;
     }
 
     button {
-      padding: 10px 20px;
-      background: white;
-      border: 1px solid #e5e5e5;
-      border-radius: 8px;
-      font-weight: 600;
+      padding: 12px 24px;
+      background: transparent;
+      border: 1px solid rgba(44, 44, 44, 0.2);
+      border-radius: 0;
+      font-weight: 500;
+      font-size: 12px;
       cursor: pointer;
-      color: #2c2d2e;
+      color: #2c2c2c;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      transition: all 0.3s ease;
 
       &:hover {
-        background: #e8f5ee;
-        border-color: #00A046;
-        color: #00A046;
+        background: #2c2c2c;
+        color: white;
       }
     }
   }
@@ -97,150 +113,183 @@ export const Section = styled.div`
   .form {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 30px;
     max-width: 500px;
 
     label {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      font-weight: 600;
-      color: #2c2d2e;
+      gap: 12px;
+      font-weight: 500;
+      font-size: 12px;
+      color: #666;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
 
       input {
-        padding: 12px;
-        border: 1px solid #e5e5e5;
-        border-radius: 8px;
-        font-size: 14px;
-        background: white;
-        color: #2c2d2e;
+        padding: 16px 0;
+        border: none;
+        border-bottom: 1px solid rgba(44, 44, 44, 0.2);
+        border-radius: 0;
+        font-size: 16px;
+        background: transparent;
+        color: #2c2c2c;
+        font-weight: 400;
+        transition: border-color 0.3s ease;
 
         &::placeholder {
-          color: #9ca3af;
+          color: #999;
         }
 
         &:focus {
-          border-color: #00A046;
-          box-shadow: 0 0 0 3px rgba(0, 160, 70, 0.1);
+          outline: none;
+          border-bottom-color: #2c2c2c;
         }
       }
     }
 
     .save-btn {
-      padding: 15px;
-      background: #00A046;
+      padding: 18px;
+      background: #2c2c2c;
       color: white;
-      border-radius: 8px;
-      font-weight: 600;
+      border: none;
+      border-radius: 0;
+      font-weight: 500;
+      font-size: 12px;
       cursor: pointer;
-      margin-top: 10px;
+      margin-top: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      transition: all 0.3s ease;
 
       &:hover {
-        background: #008a3a;
+        background: #1a1a1a;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 20px rgba(44, 44, 44, 0.2);
       }
     }
   }
 
   .orders {
     display: grid;
-    gap: 20px;
+    gap: 30px;
   }
 
   .order-card {
-    padding: 20px;
-    border: 1px solid #e5e5e5;
+    padding: 30px;
+    border: 1px solid rgba(44, 44, 44, 0.08);
     background: white;
-    border-radius: 12px;
+    border-radius: 0;
 
     .order-header {
       display: flex;
       justify-content: space-between;
-      margin-bottom: 15px;
-      font-weight: 600;
-      color: #2c2d2e;
+      margin-bottom: 20px;
+      font-weight: 500;
+      color: #2c2c2c;
     }
 
     .status {
-      padding: 5px 15px;
-      border-radius: 20px;
-      font-size: 12px;
+      padding: 6px 16px;
+      border-radius: 0;
+      font-size: 10px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
 
       &.доставлен {
-        background: #e8f5ee;
-        color: #00A046;
+        background: rgba(44, 44, 44, 0.1);
+        color: #2c2c2c;
       }
 
       &.в {
-        background: #fff3cd;
-        color: #856404;
+        background: rgba(44, 44, 44, 0.05);
+        color: #666;
       }
 
       &.обработка {
-        background: #d1ecf1;
-        color: #0c5460;
+        background: rgba(44, 44, 44, 0.03);
+        color: #999;
       }
     }
 
     p {
-      margin: 5px 0;
-      color: #9ca3af;
+      margin: 8px 0;
+      color: #666;
+      font-size: 14px;
     }
 
     .total {
-      font-weight: bold;
-      color: #2c2d2e;
-      margin-top: 10px;
+      font-weight: 500;
+      color: #2c2c2c;
+      margin-top: 16px;
+      font-size: 16px;
     }
 
     button {
-      margin-top: 15px;
-      padding: 10px 20px;
-      background: #00A046;
-      color: white;
-      border-radius: 8px;
+      margin-top: 20px;
+      padding: 12px 24px;
+      background: transparent;
+      border: 1px solid rgba(44, 44, 44, 0.2);
+      color: #2c2c2c;
+      border-radius: 0;
       cursor: pointer;
+      font-size: 12px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      transition: all 0.3s ease;
 
       &:hover {
-        background: #008a3a;
+        background: #2c2c2c;
+        color: white;
       }
     }
   }
 
   .address-card {
-    padding: 20px;
-    border: 1px solid #e5e5e5;
+    padding: 30px;
+    border: 1px solid rgba(44, 44, 44, 0.08);
     background: white;
-    border-radius: 12px;
-    margin-bottom: 20px;
+    border-radius: 0;
+    margin-bottom: 30px;
 
     h3 {
-      margin-bottom: 10px;
-      color: #2c2d2e;
+      margin-bottom: 12px;
+      color: #2c2c2c;
+      font-weight: 500;
+      font-size: 16px;
     }
 
     p {
-      color: #9ca3af;
+      color: #666;
+      line-height: 1.6;
     }
 
     button {
-      padding: 10px 20px;
-      background: white;
-      border: 1px solid #e5e5e5;
-      border-radius: 8px;
+      padding: 12px 24px;
+      background: transparent;
+      border: 1px solid rgba(44, 44, 44, 0.2);
+      border-radius: 0;
       cursor: pointer;
-      color: #2c2d2e;
+      color: #2c2c2c;
+      font-size: 12px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      transition: all 0.3s ease;
 
       &:hover {
-        background: #f4f5f6;
+        background: #2c2c2c;
+        color: white;
       }
 
       &.delete {
-        background: #ffe5e5;
-        color: #ff6b6b;
-        border-color: #ff6b6b;
+        border-color: rgba(44, 44, 44, 0.3);
+        color: #666;
 
         &:hover {
-          background: #ff6b6b;
+          background: #2c2c2c;
           color: white;
         }
       }
@@ -248,38 +297,46 @@ export const Section = styled.div`
   }
 
   .add-btn {
-    padding: 15px 30px;
-    background: #00A046;
+    padding: 18px 32px;
+    background: #2c2c2c;
     color: white;
-    border-radius: 8px;
-    font-weight: 600;
+    border: none;
+    border-radius: 0;
+    font-weight: 500;
+    font-size: 12px;
     cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
 
     &:hover {
-      background: #008a3a;
+      background: #1a1a1a;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 20px rgba(44, 44, 44, 0.2);
     }
   }
 
   .checkbox {
     display: flex;
     align-items: center;
-    gap: 15px;
-    padding: 15px;
-    border: 1px solid #e5e5e5;
-    background: white;
-    border-radius: 8px;
-    margin-bottom: 15px;
+    gap: 20px;
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(44, 44, 44, 0.05);
     cursor: pointer;
-    color: #2c2d2e;
+    color: #2c2c2c;
+    font-size: 14px;
+    font-weight: 400;
+    transition: all 0.3s ease;
 
     input {
       cursor: pointer;
-      accent-color: #00A046;
+      accent-color: #2c2c2c;
+      width: 16px;
+      height: 16px;
     }
 
     &:hover {
-      border-color: #00A046;
-      background: #e8f5ee;
+      color: #1a1a1a;
     }
   }
 `;

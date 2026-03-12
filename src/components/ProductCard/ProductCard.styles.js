@@ -2,25 +2,29 @@ import styled from 'styled-components';
 
 export const Card = styled.div`
   background: white;
-  border: 1px solid #e5e5e5;
-  border-radius: 12px;
+  border-radius: 20px;
   overflow: hidden;
   cursor: pointer;
-  transition: all 0.3s;
-
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(0, 0, 0, 0.02);
+  
   &:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
-    border-color: #00A046;
+    transform: translateY(-6px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+  }
+  
+  &:active {
+    transform: translateY(-3px);
   }
 `;
 
 export const ImageWrapper = styled.div`
   position: relative;
   width: 100%;
-  padding-top: 75%;
+  padding-top: 100%;
   overflow: hidden;
-  background: #f4f5f6;
+  background: #f8f9fa;
 
   img {
     position: absolute;
@@ -29,61 +33,70 @@ export const ImageWrapper = styled.div`
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+  
+  &:hover img {
+    transform: scale(1.05);
   }
 `;
 
 export const Badge = styled.span`
   position: absolute;
-  top: 10px;
-  padding: 4px 10px;
-  border-radius: 6px;
+  top: 12px;
+  right: 12px;
+  background: #00d084;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 20px;
   font-size: 11px;
   font-weight: 600;
-  color: white;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 16px rgba(0, 208, 132, 0.3);
+  animation: float 3s ease-in-out infinite;
 
   &.discount {
-    left: 10px;
-    background: #ff6b6b;
+    background: #ff3b30;
+    box-shadow: 0 4px 16px rgba(255, 59, 48, 0.3);
   }
 
   &.badge {
-    right: 10px;
-    background: #00A046;
+    background: #007aff;
+    box-shadow: 0 4px 16px rgba(0, 122, 255, 0.3);
   }
 `;
 
 export const FavoriteIcon = styled.div`
   position: absolute;
-  bottom: 10px;
-  right: 10px;
+  top: 12px;
+  left: 12px;
   width: 36px;
   height: 36px;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
   border-radius: 50%;
-  background: white;
-  border: 1px solid #e5e5e5;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   transition: all 0.3s ease;
+  border: 1px solid rgba(0, 0, 0, 0.05);
 
   svg {
     font-size: 16px;
+    color: ${props => props.$isFavorite ? '#ff3b30' : '#8e8e93'};
     transition: all 0.3s ease;
-    color: ${props => props.$isFavorite ? '#ff6b6b' : '#9ca3af'};
   }
 
   &:hover {
-    transform: scale(1.15);
-    background: ${props => props.$isFavorite ? '#ffe5e5' : '#f4f5f6'};
+    background: white;
+    transform: scale(1.1);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
   }
 
   &:active {
-    transform: scale(0.9);
-    
-    svg {
-      transform: scale(1.3);
-    }
+    transform: scale(0.95);
   }
 `;
 
@@ -93,38 +106,43 @@ export const Info = styled.div`
   h3 {
     font-size: 16px;
     font-weight: 600;
+    color: #1a1a1a;
     margin-bottom: 8px;
-    height: 44px;
-    overflow: hidden;
+    line-height: 1.3;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
-    color: #2c2d2e;
+    overflow: hidden;
   }
 
   .cart-btn {
     width: 100%;
-    background: #00A046;
+    background: #00d084;
     color: white;
-    padding: 10px;
-    border-radius: 8px;
+    padding: 12px;
+    border-radius: 12px;
+    font-size: 14px;
     font-weight: 600;
-    font-size: 13px;
-    margin-top: 10px;
+    margin-top: 16px;
+    transition: all 0.3s ease;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
-    transition: all 0.3s ease;
+    gap: 8px;
+    box-shadow: 0 4px 16px rgba(0, 208, 132, 0.2);
 
     &:hover {
-      background: #008a3a;
+      background: #00b574;
       transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(0, 160, 70, 0.3);
+      box-shadow: 0 6px 20px rgba(0, 208, 132, 0.3);
     }
 
     &:active {
-      transform: scale(0.98);
+      transform: translateY(0);
+    }
+
+    svg {
+      font-size: 16px;
     }
   }
 `;
@@ -132,19 +150,23 @@ export const Info = styled.div`
 export const Rating = styled.div`
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
   margin-bottom: 8px;
-  font-size: 13px;
-  color: #2c2d2e;
 
   svg {
-    font-size: 12px;
-    color: #ffc107;
+    font-size: 14px;
+    color: #ffb800;
+  }
+
+  span {
+    font-size: 14px;
+    font-weight: 500;
+    color: #1a1a1a;
   }
 
   .reviews {
-    color: #9ca3af;
-    font-size: 12px;
+    color: #8e8e93;
+    font-weight: 400;
   }
 `;
 
@@ -152,17 +174,18 @@ export const Price = styled.div`
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 4px;
-
-  .old {
-    text-decoration: line-through;
-    color: #9ca3af;
-    font-size: 13px;
-  }
+  margin-bottom: 16px;
 
   .current {
     font-size: 18px;
     font-weight: 700;
-    color: #2c2d2e;
+    color: #1a1a1a;
+  }
+
+  .old {
+    font-size: 14px;
+    color: #8e8e93;
+    text-decoration: line-through;
+    font-weight: 400;
   }
 `;

@@ -5,13 +5,15 @@ export const NavContainer = styled.nav`
   bottom: 0;
   left: 0;
   right: 0;
-  background: white;
-  border-top: 1px solid #e5e5e5;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid rgba(44, 44, 44, 0.05);
   display: flex;
   justify-content: space-around;
   align-items: center;
-  padding: 12px 20px 20px;
-  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+  padding: 16px 20px 24px;
+  box-shadow: 0 -4px 40px rgba(44, 44, 44, 0.08);
   z-index: 1000;
 
   @media (min-width: 768px) {
@@ -20,28 +22,29 @@ export const NavContainer = styled.nav`
 `;
 
 export const AddButton = styled.button`
-  width: 56px;
-  height: 56px;
+  width: 52px;
+  height: 52px;
   border-radius: 50%;
-  background: #00A046;
+  background: #2c2c2c;
   color: white;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 24px;
-  box-shadow: 0 4px 12px rgba(0, 160, 70, 0.3);
+  font-size: 20px;
+  box-shadow: 0 6px 25px rgba(44, 44, 44, 0.25);
   transition: all 0.3s ease;
-  margin-top: -30px;
-  border: 4px solid white;
+  margin-top: -26px;
+  border: 3px solid white;
+  position: relative;
 
   &:hover {
-    transform: scale(1.1);
-    background: #008a3a;
-    box-shadow: 0 6px 16px rgba(0, 160, 70, 0.4);
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 8px 30px rgba(44, 44, 44, 0.3);
+    background: #1a1a1a;
   }
 
   &:active {
-    transform: scale(0.95);
+    transform: translateY(-1px) scale(1.01);
   }
 `;
 
@@ -49,46 +52,59 @@ export const NavItem = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
   cursor: pointer;
   transition: all 0.3s ease;
+  padding: 8px 12px;
 
   .icon {
-    width: 48px;
-    height: 48px;
+    width: 44px;
+    height: 44px;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 12px;
-    font-size: 20px;
-    background: ${props => props.$active ? '#e8f5ee' : 'transparent'};
-    color: ${props => props.$active ? '#00A046' : '#9ca3af'};
+    border-radius: 50%;
+    font-size: 18px;
+    background: ${props => props.$active ? 'rgba(44, 44, 44, 0.08)' : 'transparent'};
+    color: ${props => props.$active ? '#2c2c2c' : '#999'};
     transition: all 0.3s ease;
     position: relative;
+    border: 1px solid ${props => props.$active ? 'rgba(44, 44, 44, 0.1)' : 'transparent'};
   }
 
   span {
-    font-size: 11px;
-    font-weight: 600;
-    color: ${props => props.$active ? '#00A046' : '#9ca3af'};
+    font-size: 10px;
+    font-weight: ${props => props.$active ? '500' : '400'};
+    color: ${props => props.$active ? '#2c2c2c' : '#999'};
     transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  &:hover {
+    transform: translateY(-1px);
   }
 
   &:hover .icon {
-    background: ${props => props.$active ? '#e8f5ee' : '#f4f5f6'};
-    color: ${props => props.$active ? '#00A046' : '#2c2d2e'};
+    background: ${props => props.$active ? 'rgba(44, 44, 44, 0.12)' : 'rgba(44, 44, 44, 0.05)'};
+    color: ${props => props.$active ? '#2c2c2c' : '#666'};
+    border-color: ${props => props.$active ? 'rgba(44, 44, 44, 0.15)' : 'rgba(44, 44, 44, 0.08)'};
   }
 
   &:hover span {
-    color: ${props => props.$active ? '#00A046' : '#2c2d2e'};
+    color: ${props => props.$active ? '#2c2c2c' : '#666'};
+  }
+  
+  &:active {
+    transform: scale(0.98);
   }
 `;
 
 export const Badge = styled.span`
   position: absolute;
-  top: -4px;
-  right: -4px;
-  background: #ff6b6b;
+  top: -6px;
+  right: -6px;
+  background: #2c2c2c;
   color: white;
   border-radius: 50%;
   width: 18px;
@@ -96,7 +112,7 @@ export const Badge = styled.span`
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 10px;
-  font-weight: 700;
+  font-size: 9px;
+  font-weight: 500;
   border: 2px solid white;
 `;

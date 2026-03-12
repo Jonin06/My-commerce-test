@@ -1,6 +1,112 @@
-import { createSlice } from '@reduxjs/toolkit';
+import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
+import { cartAPI } from '../../services/api';
 
-// функция для загрузки корзины
+// Async thunks для работы с MongoDB
+const fetchCart = createAsyncThunk(
+  'cart/fetch',
+  async (_, { rejectWithValue }) => {
+    try {
+      const token = localStorage.getItem('token');
+      if (!token) {
+        // Если пользователь не авторизован, загружаем из localStorage
+        const cartData = localStorage.getItem('cart');
+        return cartData ? JSON.parse(cartData) : { items: [] };
+      }
+      
+      const result = await cartAPI.getByUserId();
+      if (!result.success) {
+        return rejectWithValue(result.error);
+      }
+      return result.cart || { items: [] };
+    } catch (error) {
+      return rejectWithValue(error.message);
+    }
+  }
+);
+
+const addToCartAsync = createAsyncThunk(
+  'cart/addItem',
+  async ({ productId, quantity = 1 }, { rejectWithValue }) => {
+    try {
+      const token = localStorage.getItem('token');
+      if (!token) {
+        // Fallback к localStorage для неавторизованных пользователей
+        return { productId, quantity, fallback: true };
+      }
+      
+      const result = await cartAPI.addItem(productId, quantity);
+      if (!result.success) {
+        return rejectWithValue(result.error);
+      }
+      return result.cart;
+    } catch (error) {
+      return rejectWithValue(error.message);
+    }
+  }
+);
+
+const updateCartQuantityAsync = createAsyncThunk(
+  'cart/updateQuantity',
+  async ({ productId, quantity }, { rejectWithValue }) => {
+    try {
+      const token = localStorage.getItem('token');
+      if (!token) {
+        return { productId, quantity, fallback: true };
+      }
+      
+      const result = await cartAPI.updateQuantity(productId, quantity);
+      if (!result.success) {
+        return rejectWithValue(result.error);
+      }
+      return result.cart;
+    } catch (error) {
+      return rejectWithValue(error.message);
+    }
+  }
+);
+
+const removeFromCartAsync = createAsyncThunk(
+  'cart/removeItem',
+  async ({ productId }, { rejectWithValue }) => {
+    try {
+      const token = localStorage.getItem('token');
+      if (!token) {
+        return { productId, fallback: true };
+      }
+      
+      const result = await cartAPI.removeItem(productId);
+      if (!result.success) {
+        return rejectWithValue(result.error);
+      }
+      return result.cart;
+    } catch (error) {
+      return rejectWithValue(error.message);
+    }
+  }
+);
+
+const clearCartAsync = createAsyncThunk(
+  'cart/clear',
+  async (_, { rejectWithValue }) => {
+    try {
+      const token = localStorage.getItem('token');
+      if (!token) {
+        localStorage.removeItem('cart');
+        return { items: [] };
+      }
+      
+      const result = await cartAPI.clear();
+      if (!result.success) {
+        return rejectWithValue(result.error);
+      }
+      return { items: [] };
+    } catch (error) {
+      return rejectWithValue(error.message);
+    }
+  }
+);
+
+// функция для загрузки корзины из localStorage (fallback)
 function loadCartFromStorage() {
   try {
     const cartData = localStorage.getItem('cart');
@@ -12,12 +118,11 @@ function loadCartFromStorage() {
     }
   } catch (error) {
     console.error('Error loading cart:', error);
-    const emptyArray = [];
-    return emptyArray;
+    return [];
   }
 }
 
-// сохранение корзины
+// сохранение корзины в localStorage (fallback)
 const saveCartToStorage = (items) => {
   try {
     const jsonString = JSON.stringify(items);
@@ -39,39 +144,23 @@ const cartSlice = createSlice({
   name: 'cart',
   initialState,
   reducers: {
-    addToCart: (state, action) => {
+    // Локальные действия для fallback (неавторизованные пользователи)
+    addToCartLocal: (state, action) => {
       const productData = action.payload.product;
-      let quantityValue = action.payload.quantity;
-      if(!quantityValue) {
-        quantityValue = 1;
-      }
+      let quantityValue = action.payload.quantity || 1;
       
-      // проверка продукта
-      if (!productData) {
-        console.error('Invalid product data:', productData);
-        return;
-      }
-      if(!productData.id) {
+      if (!productData || !productData.id) {
         console.error('Invalid product data:', productData);
         return;
       }
 
-      // ищем существующий товар
-      let foundIndex = -1;
-      for(let i = 0; i < state.items.length; i++) {
-        if(state.items[i].product.id === productData.id) {
-          foundIndex = i;
-          break;
-        }
-      }
+      const foundIndex = state.items.findIndex(item => 
+        item.product && item.product.id === productData.id
+      );
       
       if (foundIndex >= 0) {
-        // если нашли - увеличиваем количество
-        const currentQty = state.items[foundIndex].quantity;
-        const newQty = currentQty + quantityValue;
-        state.items[foundIndex].quantity = newQty;
+        state.items[foundIndex].quantity += quantityValue;
       } else {
-        // если не нашли - добавляем новый
         const newItem = {
           id: Date.now(),
           product: productData,
@@ -80,53 +169,168 @@ const cartSlice = createSlice({
         state.items.push(newItem);
       }
       
-      // сохраняем
       saveCartToStorage(state.items);
     },
     
-    updateCartQuantity: (state, action) => {
+    updateCartQuantityLocal: (state, action) => {
       const itemId = action.payload.cartItemId;
       const newQuantity = action.payload.quantity;
       
-      // ищем индекс
-      let itemIndex = -1;
-      for(let i = 0; i < state.items.length; i++) {
-        if(state.items[i].id === itemId) {
-          itemIndex = i;
-        }
-      }
+      const itemIndex = state.items.findIndex(item => item.id === itemId);
       
       if (itemIndex >= 0) {
         if (newQuantity <= 0) {
-          // удаляем если 0 или меньше
           state.items.splice(itemIndex, 1);
         } else {
-          // обновляем количество
           state.items[itemIndex].quantity = newQuantity;
         }
-        const updatedItems = state.items;
-        saveCartToStorage(updatedItems);
+        saveCartToStorage(state.items);
       }
     },
     
-    removeFromCart: (state, action) => {
+    removeFromCartLocal: (state, action) => {
       state.items = state.items.filter(item => item.id !== action.payload);
       saveCartToStorage(state.items);
-    },
-    
-    clearCart: (state) => {
-      state.items = [];
-      state.promoCode = null;
-      state.discount = 0;
-      saveCartToStorage([]);
     },
     
     applyPromoCode: (state, action) => {
       state.promoCode = action.payload.code;
       state.discount = action.payload.discount;
     },
+    
+    clearError: (state) => {
+      state.error = null;
+    }
+  },
+  extraReducers: (builder) => {
+    builder
+      // Fetch Cart
+      .addCase(fetchCart.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(fetchCart.fulfilled, (state, action) => {
+        state.loading = false;
+        if (action.payload && action.payload.items) {
+          state.items = action.payload.items;
+        }
+      })
+      .addCase(fetchCart.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+      // Add to Cart
+      .addCase(addToCartAsync.pending, (state) => {
+        // Не показываем loading для fallback случаев
+        const token = localStorage.getItem('token');
+        if (token) {
+          state.loading = true;
+          state.error = null;
+        }
+      })
+      .addCase(addToCartAsync.fulfilled, (state, action) => {
+        state.loading = false;
+        if (action.payload.fallback) {
+          // Fallback для неавторизованных пользователей - не делаем ничего
+          // Локальное действие уже выполнено
+        } else if (action.payload && action.payload.items) {
+          state.items = action.payload.items;
+        }
+      })
+      .addCase(addToCartAsync.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+      // Update Quantity
+      .addCase(updateCartQuantityAsync.fulfilled, (state, action) => {
+        if (action.payload.fallback) {
+          cartSlice.caseReducers.updateCartQuantityLocal(state, {
+            payload: { 
+              cartItemId: action.payload.productId, 
+              quantity: action.payload.quantity 
+            }
+          });
+        } else if (action.payload && action.payload.items) {
+          state.items = action.payload.items;
+        }
+      })
+      // Remove from Cart
+      .addCase(removeFromCartAsync.fulfilled, (state, action) => {
+        if (action.payload.fallback) {
+          cartSlice.caseReducers.removeFromCartLocal(state, {
+            payload: action.payload.productId
+          });
+        } else if (action.payload && action.payload.items) {
+          state.items = action.payload.items;
+        }
+      })
+      // Clear Cart
+      .addCase(clearCartAsync.fulfilled, (state, action) => {
+        state.items = [];
+        state.promoCode = null;
+        state.discount = 0;
+        if (action.payload.fallback) {
+          saveCartToStorage([]);
+        }
+      });
   },
 });
 
-export const { addToCart, updateCartQuantity, removeFromCart, clearCart, applyPromoCode } = cartSlice.actions;
+export const { 
+  addToCartLocal, 
+  updateCartQuantityLocal, 
+  removeFromCartLocal, 
+  applyPromoCode, 
+  clearError 
+} = cartSlice.actions;
+
+// Универсальное действие для добавления в корзину
+export const addToCartUniversal = (productData, quantity = 1) => (dispatch, getState) => {
+  const token = localStorage.getItem('token');
+  
+  if (token) {
+    // Авторизованный пользователь - используем API
+    dispatch(addToCartAsync({ 
+      productId: productData._id || productData.id, 
+      quantity 
+    }));
+  } else {
+    // Неавторизованный пользователь - используем localStorage
+    dispatch(addToCartLocal({ product: productData, quantity }));
+  }
+};
+
+// Универсальное действие для обновления количества
+export const updateCartQuantityUniversal = (itemId, productId, quantity) => (dispatch, getState) => {
+  const token = localStorage.getItem('token');
+  
+  if (token) {
+    // Авторизованный пользователь - используем API
+    dispatch(updateCartQuantityAsync({ productId, quantity }));
+  } else {
+    // Неавторизованный пользователь - используем localStorage
+    dispatch(updateCartQuantityLocal({ cartItemId: itemId, quantity }));
+  }
+};
+
+// Универсальное действие для удаления из корзины
+export const removeFromCartUniversal = (itemId, productId) => (dispatch, getState) => {
+  const token = localStorage.getItem('token');
+  
+  if (token) {
+    // Авторизованный пользователь - используем API
+    dispatch(removeFromCartAsync({ productId }));
+  } else {
+    // Неавторизованный пользователь - используем localStorage
+    dispatch(removeFromCartLocal(itemId));
+  }
+};
+
 export default cartSlice.reducer;
+export {
+  fetchCart,
+  addToCartAsync,
+  updateCartQuantityAsync,
+  removeFromCartAsync,
+  clearCartAsync
+};

@@ -3,7 +3,7 @@ import { useSelector, useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaCheck, FaArrowLeft } from 'react-icons/fa';
-import { clearCart } from '../../store/slices/cartSlice';
+import { clearCartAsync } from '../../store/slices/cartSlice';
 import { Container, Stepper, Step, Content, Form, FormSection, RadioOption, ConfirmationBox, ButtonGroup, Button, OrderSummary } from './CheckoutPage.styles';
 
 const CheckoutPage = () => {
@@ -34,7 +34,7 @@ const CheckoutPage = () => {
     } else {
       setIsSubmitting(true);
       setTimeout(() => {
-        dispatch(clearCart());
+        dispatch(clearCartAsync());
         alert('Заказ успешно оформлен!');
         navigate('/');
       }, 1500);
